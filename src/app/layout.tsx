@@ -5,29 +5,31 @@ import React, { useCallback, useEffect } from "react";
 import { Provider, useDispatch } from "react-redux";
 import "./globals.css";
 import store, { AppDispatch } from "@/stores";
-import { getLoginUserUsingGet } from "@/api/userController";
-import { setLoginUser } from "@/stores/loginUser";
+import AccessLayout from "@/access/AccessLayout";
 
 const InitLayout: React.FC<
   Readonly<{
     children: React.ReactNode;
   }>
 > = ({ children }) => {
+  console.log("666");
   const dispatch = useDispatch<AppDispatch>();
   // 初始化逻辑，全局单次调用的代码可以写这里
   const doInit = useCallback(async () => {
-    const res = await getLoginUserUsingGet();
-    if (res.data) {
+    // const res = await getLoginUserUsingGet();
+    // res.data
+    if (false) {
       // 登录成功，更新全局用户状态
     } else {
-       setTimeout(() => {
-         const testUser = {
-           userName: "测试登录",
-           id: 1,
-           userAvatar: "https://www.code-nav.cn/logo.png",
-         }
-         dispatch(setLoginUser(testUser));
-       }, 3000)
+      // setTimeout(() => {
+      //   const testUser = {
+      //     userName: "测试登录",
+      //     id: 1,
+      //     userAvatar: "https://www.code-nav.cn/logo.png",
+      //     userRole: AccessEnum.ADMIN,
+      //   }
+      //   dispatch(setLoginUser(testUser));
+      // }, 3000)
     }
     console.log("init");
   }, []);
@@ -50,7 +52,9 @@ export default function RootLayout({
         <AntdRegistry>
           <Provider store={store}>
             <InitLayout>
-              <BasicLayout>{children}</BasicLayout>
+              <BasicLayout>
+                <AccessLayout>{children}</AccessLayout>
+              </BasicLayout>
             </InitLayout>
           </Provider>
         </AntdRegistry>
