@@ -8,6 +8,8 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import GlobalFooter from "@/components/GlobalFooter";
 import { menuList } from "../../../config/menu";
+import { useSelector } from "react-redux";
+import { RootState } from "@/stores";
 
 /**
  * 搜索框
@@ -46,6 +48,7 @@ interface Props {
 
 export default function BasicLayout({ children }: Props) {
   const pathname = usePathname();
+  const loginUser = useSelector((state: RootState) => state.loginUser);
   return (
     <div
       id="basicLayout"
@@ -69,9 +72,9 @@ export default function BasicLayout({ children }: Props) {
           pathname,
         }}
         avatarProps={{
-          src: "https://gw.alipayobjects.com/zos/antfincdn/efFD%24IOql2/weixintupian_20170331104822.jpg",
+          src: loginUser.userAvatar || "/assets/notLoginUser.png",
           size: "small",
-          title: "烤土豆",
+          title: loginUser.userName ||  "烤土豆",
           render: (props, dom) => {
             return (
               <Dropdown
