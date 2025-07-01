@@ -6,6 +6,8 @@ import { Provider, useDispatch } from "react-redux";
 import "./globals.css";
 import store, { AppDispatch } from "@/stores";
 import AccessLayout from "@/access/AccessLayout";
+import { setLoginUser } from "@/stores/loginUser";
+import { getLoginUserUsingGet } from "@/api/userController";
 
 const InitLayout: React.FC<
   Readonly<{
@@ -16,10 +18,10 @@ const InitLayout: React.FC<
   const dispatch = useDispatch<AppDispatch>();
   // 初始化逻辑，全局单次调用的代码可以写这里
   const doInit = useCallback(async () => {
-    // const res = await getLoginUserUsingGet();
-    // res.data
-    if (false) {
+    const res = await getLoginUserUsingGet();
+    if (res.data) {
       // 登录成功，更新全局用户状态
+      dispatch(setLoginUser(res.data as API.LoginUserVO));
     } else {
       // setTimeout(() => {
       //   const testUser = {
