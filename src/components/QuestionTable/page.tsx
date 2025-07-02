@@ -5,18 +5,20 @@ import type { ActionType, ProColumns } from "@ant-design/pro-components";
 import { ProTable } from "@ant-design/pro-components";
 import React, { useRef, useState } from "react";
 import TagList from "@/components/TagList";
+import Link from "next/link";
 
 interface Props {
   // 默认值，用于展示服务端渲染的数据
   defaultQuestionList?: API.QuestionVO[];
   defaultTotal?: number;
+  defaultSearchParams?: API.QuestionQueryRequest;
 }
 
 /**
  * 题目表格组件
  */
 const QuestionTable: React.FC<Props> = (props: Props) => {
-  const { defaultQuestionList, defaultTotal } = props;
+  const { defaultQuestionList, defaultTotal, defaultSearchParams = {} } = props;
   const actionRef = useRef<ActionType>();
 
   const [questionList, setQuestionList] = useState<API.QuestionVO[]>(
@@ -34,10 +36,13 @@ const QuestionTable: React.FC<Props> = (props: Props) => {
       title: "标题",
       dataIndex: "title",
       valueType: "text",
+      render: (_, record) => (
+        <Link href={`/question/${record.id}`}>{record.title}</Link>
+      )
     },
     {
       title: "标签",
-      dataIndex: "tags",
+      dataIndex: "tagList",
       valueType: "select",
       fieldProps: {
         mode: "tags",
@@ -51,10 +56,14 @@ const QuestionTable: React.FC<Props> = (props: Props) => {
   return (
     <div className="question-table">
       <ProTable<API.QuestionVO>
+        key="question-table"
         actionRef={actionRef}
         size="large"
         search={{
           labelWidth: "auto",
+        }}
+        form={{
+          initialValues: defaultSearchParams,
         }}
         dataSource={questionList}
         pagination={{

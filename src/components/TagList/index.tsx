@@ -16,7 +16,7 @@ const TagList = (props: Props) => {
 
   return (
     <div className="tag-list">
-      {tagList.map((tag) => (
+      {tagList.map((tag ) => (
         <Tag key={tag}>{tag}</Tag>
       ))}
     </div>
