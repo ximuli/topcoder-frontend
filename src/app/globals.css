@@ -13,3 +13,8 @@ body {
 .ant-pro-layout-top {
   height: 100%;
 }
+
+.max-width-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}

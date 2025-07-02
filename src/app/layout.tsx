@@ -14,7 +14,6 @@ const InitLayout: React.FC<
     children: React.ReactNode;
   }>
 > = ({ children }) => {
-  console.log("666");
   const dispatch = useDispatch<AppDispatch>();
   // 初始化逻辑，全局单次调用的代码可以写这里
   const doInit = useCallback(async () => {
