@@ -19,8 +19,8 @@ const plugins = [gfm(), highlight()];
  * @constructor
  */
 const MdEditor = (props: Props) => {
-  const { value = "", onChange, placeholder } = props;
-
+  let { value, onChange, placeholder } = props;
+  value = value ?? ""; // 如果 value 为 undefined 或 null，则将其设置为空字符串
   return (
     <div className="md-editor">
       <Editor

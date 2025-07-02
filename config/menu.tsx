@@ -26,6 +26,16 @@ export const menuList: MenuDataItem[] = [
         name: "用户管理",
         access: AccessEnum.ADMIN,
       },
+      {
+        path: "/admin/bank",
+        name: "题库管理",
+        access: AccessEnum.ADMIN,
+      },
+      {
+        path: "/admin/question",
+        name: "题目管理",
+        access: AccessEnum.ADMIN,
+      },
     ],
   },
 ];
