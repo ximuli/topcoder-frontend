@@ -60,6 +60,12 @@ const QuestionAdminPage: React.FC = () => {
       hideInForm: true,
     },
     {
+      title: "所属题库",
+      dataIndex: "questionBankId",
+      hideInTable: true,
+      hideInForm: true,
+    },
+    {
       title: "标题",
       dataIndex: "title",
       valueType: "text",
@@ -91,6 +97,7 @@ const QuestionAdminPage: React.FC = () => {
       title: "标签",
       dataIndex: "tags",
       valueType: "select",
+      hideInSearch: true,
       fieldProps: {
         mode: "tags",
       },
@@ -159,7 +166,7 @@ const QuestionAdminPage: React.FC = () => {
         actionRef={actionRef}
         rowKey="key"
         search={{
-          labelWidth: 120,
+          labelWidth: "auto",
         }}
         toolBarRender={() => [
           <Button

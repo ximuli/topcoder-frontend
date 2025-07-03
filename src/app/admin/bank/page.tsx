@@ -129,7 +129,7 @@ const QuestionBankAdminPage: React.FC = () => {
         actionRef={actionRef}
         rowKey="key"
         search={{
-          labelWidth: 120,
+          labelWidth: "auto",
         }}
         toolBarRender={() => [
           <Button

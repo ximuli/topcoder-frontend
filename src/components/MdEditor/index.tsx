@@ -3,6 +3,9 @@ import gfm from "@bytemd/plugin-gfm";
 import highlight from "@bytemd/plugin-highlight";
 import "bytemd/dist/index.css";
 import "highlight.js/styles/vs.css";
+// 引入 github-markdown-css 样式
+// https://github.com/sindresorhus/github-markdown-css
+import 'github-markdown-css/github-markdown-light.css';
 import "./index.css";
 
 interface Props {
