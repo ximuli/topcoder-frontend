@@ -8,7 +8,9 @@ import Link from "next/link";
 import TagList from "@/components/TagList";
 
 interface Props {
-  questionList?: API.QuestionVO[];
+  questionList: API.QuestionVO[];
+  cardTitle?: string;
+  questionBankId?: number;
 }
 
 /**
@@ -16,16 +18,26 @@ interface Props {
  * @param props
  */
 const QuestionBankList = (props: Props) => {
-  const { questionList = [] } = props;
+  const { questionList = [], cardTitle, questionBankId } = props;
 
   return (
-    <Card className="question-bank-list">
+    <Card className="question-bank-list" title={cardTitle}>
       <List
         dataSource={questionList}
         renderItem={(item) => (
           <List.Item extra={<TagList tagList={item.tagList} />}>
             <List.Item.Meta
-              title={<Link href={`/question/${item.id}`}>{item.title}</Link>}
+              title={
+                <Link
+                  href={
+                    questionBankId
+                      ? `/bank/${questionBankId}/question/${item.id}`
+                      : `/question/${item.id}`
+                  }
+                >
+                  {item.title}
+                </Link>
+              }
             />
           </List.Item>
         )}

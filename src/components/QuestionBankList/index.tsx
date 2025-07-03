@@ -7,7 +7,7 @@ import { Avatar, Card, List, Typography } from "antd";
 import Link from "next/link";
 
 interface Props {
-  questionBankList?: API.QuestionBankVO[];
+  questionBankList: API.QuestionBankVO[];
 }
 
 /**

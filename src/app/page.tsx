@@ -47,7 +47,7 @@ export default async function HomePage() {
         <Link href={"/banks"}>查看更多</Link>
       </Flex>
       <div>
-        <QuestionBankList questionBankList={questionBankList} />
+        <QuestionBankList questionBankList={questionBankList ?? []} />
       </div>
       <Divider />
       <Flex justify="space-between" align="center">
@@ -55,7 +55,7 @@ export default async function HomePage() {
         <Link href={"/questions"}>查看更多</Link>
       </Flex>
       <div>
-        <QuestionList questionList={questionList}></QuestionList>
+        <QuestionList questionList={questionList ?? []}></QuestionList>
       </div>
     </div>
   );
