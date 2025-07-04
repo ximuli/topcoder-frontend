@@ -17,12 +17,12 @@ export default async function HomePage() {
     listQuestionBankVoByPageUsingPost({
       pageSize: 12,
       sortField: "createTime",
-      sortOrder: "desc",
+      sortOrder: "descend",
     }),
     listQuestionVoByPageUsingPost({
       pageSize: 12,
       sortField: "createTime",
-      sortOrder: "desc",
+      sortOrder: "descend",
     }),
   ]);
 

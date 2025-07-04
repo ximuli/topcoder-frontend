@@ -16,7 +16,7 @@ export default async function BanksPage() {
     listQuestionBankVoByPageUsingPost({
       pageSize,
       sortField: "createTime",
-      sortOrder: "desc",
+      sortOrder: "descend",
     }),
   ]);
 

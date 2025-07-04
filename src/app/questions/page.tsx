@@ -30,7 +30,7 @@ export default async function QuestionsPage({
       title: searchText as string,
       pageSize: 12,
       sortField: "createTime",
-      sortOrder: "desc",
+      sortOrder: "descend",
     }),
   ]);
 
