@@ -8,6 +8,7 @@ import Link from "next/link";
 import TagList from "@/components/TagList";
 import Title from "antd/es/typography/Title";
 import MdViewer from "@/components/MdViewer";
+import useAddUserSignInRecord from "@/hooks/useAddUserSignInRecord";
 
 interface Props {
   questionDetails: API.QuestionVO;
@@ -20,6 +21,8 @@ interface Props {
 const QuestionDetailsComp = (props: Props) => {
   const { questionDetails } = props;
 
+  // 签到
+  useAddUserSignInRecord();
   return (
     <div className="question-details-comp">
       <Card>
