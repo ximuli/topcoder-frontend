@@ -6,3 +6,15 @@ export const DEFAULT_USER: API.LoginUserVO = {
   userAvatar: "/assets/notLoginUser.png",
   userRole: AccessEnum.NOT_LOGIN,
 };
+
+// 用户角色枚举
+export const USER_ROLE_ENUM = {
+  USER: "user",
+  ADMIN: "admin"
+}
+
+// 用户角色 => 文本映射
+export const USER_ROLE_TEXT_MAP = {
+  [USER_ROLE_ENUM.USER]: "普通用户",
+  [USER_ROLE_ENUM.ADMIN]: "管理员"
+}
