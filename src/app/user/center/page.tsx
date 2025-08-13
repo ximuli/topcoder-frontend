@@ -8,6 +8,7 @@ import { RootState } from "@/stores";
 import { useState } from "react";
 import "./index.css";
 import CalendarChart from "@/app/user/center/components/CalendarChart";
+import UserInfo from "./components/UserInfo";
 
 /**
  * 用户中心页面
@@ -49,6 +50,10 @@ export default function UserCenterPage() {
                 label: "刷题记录",
               },
               {
+                key: "info",
+                label: "用户信息",
+              },
+              {
                 key: "others",
                 label: "其他",
               },
@@ -61,7 +66,9 @@ export default function UserCenterPage() {
             {activeTabKey === "record" && <>
               <CalendarChart />
             </>}
-
+            {activeTabKey === "info" && <>
+              <UserInfo user={user} />
+            </>}
             {activeTabKey === "others" && <>bbb</>}
           </Card>
         </Col>
