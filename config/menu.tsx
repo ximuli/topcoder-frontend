@@ -16,6 +16,10 @@ export const menuList: MenuDataItem[] = [
     name: "题目",
   },
   {
+    path: "/mockInterview",
+    name: "模拟面试",
+  },
+  {
     path: "/admin",
     name: "管理",
     icon: <CrownOutlined />,

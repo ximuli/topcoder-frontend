@@ -1,0 +1,222 @@
+.mock-interview-container {
+  display: flex;
+  height: calc(100vh - 64px); /* 减去顶部导航栏高度 */
+  padding: 16px;
+  gap: 16px;
+}
+
+.left-panel {
+  flex: 0 0 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.right-panel {
+  flex: 1;
+  min-width: 0;
+}
+
+.form-card, .list-card, .chat-card {
+  height: 100%;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.list-card .ant-card-body {
+  padding: 0;
+  height: calc(100% - 56px);
+  overflow: auto;
+}
+
+.interview-item {
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.interview-item:hover {
+  background-color: #f5f5f5;
+}
+
+.interview-item.selected {
+  background-color: #e6f7ff;
+  border-left: 3px solid #1890ff;
+}
+
+.interview-info {
+    padding-left: 15px;
+}
+
+.interview-info .position {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.interview-info .meta {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+.interview-info .meta .difficulty {
+  padding: 0 4px;
+  border-radius: 2px;
+  background-color: #f0f0f0;
+}
+
+.interview-info .meta .status {
+  margin-left: auto;
+}
+
+.status.pending {
+  color: #faad14;
+}
+
+.status.ongoing {
+  color: #52c41a;
+}
+
+.status.ended {
+  color: #f5222d;
+}
+
+.create-button {
+  width: 100%;
+  height: 40px;
+  font-weight: 500;
+}
+
+.chat-card .ant-card-body {
+  padding: 0;
+  height: calc(100% - 56px);
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+  margin-bottom: 16px;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+.message {
+  display: flex; 
+  margin-bottom: 16px; 
+  padding: 8px 16px; 
+  border-radius: 8px; /* 添加边框圆角增强视觉效果 */
+}
+
+.ai-message { 
+  background-color: #f9f9f9; 
+  justify-content: flex-start; /* AI 消息靠左 */
+}
+
+.user-message { 
+  background-color: #e6f7ff; 
+  justify-content: flex-end; /* 用户消息靠右 */
+}
+
+.avatar { 
+  flex: 0 0 32px; 
+  height: 32px; 
+}
+
+.ai-message .avatar { 
+  margin-right: 12px; /* AI 头像在左，右侧留间距 */
+}
+
+.user-message .avatar { 
+  margin-left: 12px; /* 用户头像在右，左侧留间距 */
+  order: 1; /* 调整头像顺序到内容后面 */
+}
+
+.user-message .message-content {
+  text-align: right; /* 用户消息内容右对齐 */
+}
+.message-content { 
+  flex: 1; 
+  max-width: 80%; /* 限制消息宽度，避免过宽 */
+}
+
+.message-content .sender {
+  font-weight: 600;  /* 增加字体粗细 */
+  font-size: 14px;   /* 增大字体大小 */
+  margin-bottom: 6px; /* 增加与消息内容的间距 */
+  color: #333;        /* 恢复为默认黑色 */
+}
+
+.message-content .text {
+  line-height: 1.6;   /* 增加行高提高可读性 */
+  color: #555;        /* 保持默认颜色 */
+  padding: 8px 12px;  /* 增加内边距 */
+  border-radius: 6px; /* 添加边框圆角 */
+}
+
+.message-content {
+  flex: 1;
+  max-width: 65%;     /* 缩小最大宽度 */
+}
+
+.message-content .text {
+  line-height: 1.5;
+  color: #555;
+}
+
+.chat-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.action-button {
+  flex: 1;
+  height: 40px;
+  font-weight: 500;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+}
+
+.message-input {
+  flex: 1;
+  resize: none;
+}
+
+.send-button {
+  height: auto;
+  padding: 0 24px;
+}
+
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.empty-content {
+  text-align: center;
+  color: #999;
+}
+
+.empty-image {
+  width: 200px;
+  height: 200px;
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
